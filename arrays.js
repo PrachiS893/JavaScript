@@ -43,3 +43,4 @@ console.log(arr)
 // original array include rest of the element
 // myn2 = [1,2,3]
 // arr=[0,4,5,6]
+
