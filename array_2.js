@@ -11,7 +11,7 @@ const allHeros = marvelHeros.concat(dcHeros)//it will make a new array , it didn
 console.log(allHeros)
 //["thor", "ironman", "spiderman", "superman", "flash", "batman"]
 
-//split is used to spread elements
+//spread is used to spread elements
 const all_new_heros = [...marvelHeros, ...dcHeros]
 console.log(all_new_heros)
 //["thor", "ironman", "spiderman", "superman", "flash", "batman"]
