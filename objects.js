@@ -19,7 +19,7 @@ const JsUser = {
 
 console.log(JsUser.email)
 console.log(JsUser["email"])
-console.log(["full name"])
+console.log(JsUser["full name"])
 console.log(JsUser[mySym])
 
 JsUser.email = "prachi@chatgpt.com"
