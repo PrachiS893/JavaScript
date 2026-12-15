@@ -1,0 +1,99 @@
+//if
+// if(condition==true){ code execute}
+//if condition==false then code will not execute
+// comparision operator : >, <, >=, <=, ==,===, !=,!==
+
+let temperature =41
+
+if(temperature<50){
+    console.log("temperature is less than 50")
+}
+else{
+    console.log("temperature is greater than 50")
+}
+
+console.log("executed")
+
+//implecit scope
+const balance = 1000
+
+if (balance > 500) console.log("test");
+
+if(balance < 500) {
+    console.log("less than 500")
+}
+else if(balance < 750) {
+    console.log("less than 750")
+}
+else if(balance < 900){
+    console.log("less than 900")
+}
+else{
+    console.log("balance is greater than 900")
+}
+
+const userLoggedIn = true
+const debitCard = true 
+const loggedInFromGoogle = false
+const loggedInFromEmail = true
+
+if (userLoggedIn && debitCard ){
+    // both condition should be true
+    console.log("Allow to buy course")
+}
+
+//*******************SWITCH**************/
+
+// switch (key) {
+//       case value:
+
+//               break;
+
+//        default:
+//               break;
+// }
+
+const month = 3
+
+switch(month){
+    case 1:
+        console.log("January");
+        break;
+    case 2:
+        console.log("February");
+        break;
+    case 3:
+        console.log("March");
+        break;
+    case 4:
+        console.log("April");
+        break;
+    case 5:
+        console.log("May");
+        break;
+    case 6:
+        console.log("June");
+        break;
+    case 7:
+        console.log("July");
+        break;
+    case 8:
+        console.log("August");
+        break;
+    case 9:
+        console.log("September");
+        break;
+    case 10:
+        console.log("October");
+        break;
+    case 11:
+        console.log("November");
+        break;
+    case 12:
+        console.log("December");
+        break;
+    default:
+        console.log("default case match")
+        break;
+}
+
