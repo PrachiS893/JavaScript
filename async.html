@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Chai aur code</h1>
+    <button id="stop">Stop</button>
+</body>
+<script>
+    setTimeout(function(){
+        console.log("Prachiiiiii")
+    },2000)
+    // 2 sec ke baad mera naam print kar dega
+    // settimeout 1 hi baar kaam ko perform karega
+    // setinterval har interval ke baad kaam ko baar baar perform katrega
+
+    const say = function(){
+        console.log("Prachiiiiii")
+    }
+    setTimeout(say,2000) // dont call function just give its refrence
+
+    const changeText = function(){
+        document.querySelector('h1').innerHTML = "best JS series"
+    }
+
+    const changeMe=setTimeout(changeText,2000)
+
+    // agar function execute nhi hua ya hum time se pehle set time out ko hatana chahte hai to "cleartimeout" use karte hai
+
+    document.querySelector('#stop').addEventListener('click', function(e){
+        clearTimeout(changeMe)
+        console.log("STOPPED")
+    })
+
+    
+
+</script>
+</html>

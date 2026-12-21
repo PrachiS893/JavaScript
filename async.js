@@ -9,3 +9,7 @@
 //Non Blocking Code : doesn't block execution
 // Read file async
 
+// Async:
+//1.settimeout
+//2.setinterval
+//3.fetch (high priority)
