@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Closure</title>
+</head>
+<body>
+    
+</body>
+<script>
+    // lexical scoping
+    function init(){
+        let name = "Prachi"
+        function displayName(){
+            console.log(name)
+        }
+        displayName()
+    }
+    init()
+
+
+    // closure
+    function makeFunc(){
+        const name = "Prachi"
+        function displayName(){
+            console.log(name)
+        }
+        return displayName
+    }
+
+    const myFunc = makeFunc()
+    // function ke saath uska lexical scope bhi return hoga
+    
+    myFunc()
+</script>
+</html>
