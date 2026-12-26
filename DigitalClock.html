@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock</title>
+    <link rel="stylesheet" href="clock.css">
+</head>
+<body>
+    
+    <div id="Time"><span>Your Local Time</span></div>
+    <div id="Date"></div>
+    <div id="Clock"></div>
+</body>
+<script>
+    let clock = document.querySelector('#Clock')
+    let date = document.querySelector('#Date')
+    function time (){
+        let a = new Date()
+
+        date.innerHTML = a.toDateString()
+
+        clock.innerHTML = a.toLocaleTimeString()
+    }
+
+    time()
+    setInterval(time,1000)
+</script>
+</html>
