@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="calculator.css">
+</head>
+<body>
+    <div id="calculator">
+        <div id="screen"></div>
+        <button id="AC">AC</button>
+        <button id="DEL">DEL</button>
+        <button id="percentile">%</button>
+        <button id="divide">/</button>
+        <br/>
+
+        <button id="7">7</button>
+        <button id="8">8</button>
+        <button id="9">9</button>
+        <button id="multiply">*</button>
+        <br/>
+    
+        <button id="4">4</button>
+        <button id="5">5</button>
+        <button id="6">6</button>
+        <button id="subtract">-</button>
+        <br/>
+    
+        <button id="1">1</button>
+        <button id="2">2</button>
+        <button id="3">3</button>
+        <button id="addition">+</button>
+        <br/>
+
+        <button id="0">0</button>
+        <button id="dec">.</button>
+        <button id="00">00</button>
+        <button id="equals">=</button>
+    </div>
+    
+</body>
+<script>
+    let calc = document.querySelectorAll('button')
+    let screen = document.querySelector('#screen')
+    let ans = 0
+    let s=''
+    let sym 
+    let html = []
+    let justCalcc= false
+
+    let special = ['equals', 'addition', 'subtract','multiply', 'divide', 'percentile', 'AC', 'DEL']
+
+
+    calc.forEach(function(button){
+        button.addEventListener('click',function(e){
+
+            let id = e.target.id
+            let value = e.target.innerText
+            console.log(id, value, s, ans, sym)
+            if(!special.includes(id)){
+                if(justCalcc){
+                    s=''
+                    html=[]
+                    justCalcc=false
+                }
+
+            s+=value
+            html.push(value)
+                
+            }
+            else if (id === 'addition' || id==='subtract' || id==='multiply' || id==='divide' || id==='percentile'){
+                justCalcc=false
+                if(sym==undefined){
+                    ans=Number(s)
+                    s=''
+                    sym=id
+                    html.push(value)
+                }
+                else{
+                    if(sym=='addition'){
+                        ans=ans+Number(s)
+        
+                    }
+                    else if(sym=='subtract'){
+                        ans=ans-Number(s)
+                    }
+                    else if(sym=='multiply'){
+                        ans=ans*Number(s)
+                    }
+                    else if(sym=='divide'){
+                        ans=ans/Number(s)
+                    }
+                    else if(sym=='percentile'){
+                        ans=(ans*Number(s))/100
+                    }
+                    s=''
+                    sym=id
+                    html.push(value)
+                }
+
+            }
+            else if (id==='equals'){
+
+                if(sym === undefined && s !== ''){
+                    ans = Number(s)
+                }
+                if(sym=='addition'){
+                    ans=ans+Number(s)
+    
+                }
+                else if(sym=='subtract'){
+                    ans=ans-Number(s)
+                }
+                else if(sym=='multiply'){
+                    ans=ans*Number(s)
+                }
+                else if(sym=='divide'){
+                    ans=ans/Number(s)
+                }
+                else if(sym=='percentile'){
+                    ans=(ans*Number(s))/100
+                }
+                
+                s=String(ans)
+                html=s.split('')
+                sym=undefined
+                justCalcc=true
+            }
+            else if (id ==="AC"){
+                s=''
+                ans=0
+                sym=undefined
+                html=[]
+            }
+            else if (id ==='DEL'){
+                html.pop()
+                if(justCalcc){
+                    s=html.join('')
+                    justCalcc=false
+                }
+                else if(s!==''){
+                    s=s.slice(0,-1)
+                }
+                else{
+                    sym=undefined
+                }
+            }
+
+            screen.innerHTML=html.join('')
+        })
+    })
+</script>
+</html>
