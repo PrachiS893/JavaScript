@@ -1,0 +1,149 @@
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #10111a;
+        font-family: Arial, sans-serif;
+        color: white;
+    }
+
+    .screen {
+        width: 450px;
+        max-width: 90%;
+        background: #1c1e2b;
+        padding: 30px;
+        border-radius: 18px;
+        box-shadow: 0 10px 35px #0005;
+    }
+
+    .heading {
+        text-align: center;
+        color: #a78bfa;
+        margin-bottom: 10px;
+    }
+
+    .l1 {
+        text-align: center;
+        color: #a1a1aa;
+        font-size: 14px;
+        margin-bottom: 30px;
+    }
+
+    form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 25px;
+    }
+
+    label {
+        width: 100%;
+        font-size: 14px;
+        color: #d4d4d8;
+    }
+
+    input {
+        flex: 1;
+        min-width: 0;
+        padding: 12px;
+        border: 1px solid #44465a;
+        border-radius: 8px;
+        background: #111320;
+        color: white;
+        outline: none;
+    }
+
+    input:focus {
+        border-color: #a78bfa;
+    }
+
+    button {
+        cursor: pointer;
+        border: none;
+        transition: 0.2s;
+    }
+
+    #add {
+        padding: 5px 17px;
+        border-radius: 8px;
+        background: #8b5cf6;
+        color: white;
+        font-size: 24px;
+    }
+
+    #add:hover {
+        background: #7c3aed;
+    }
+
+    .to-do {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .to-do > div {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: #27293a;
+        padding: 12px;
+        border-radius: 8px;
+    }
+
+    .to-do span {
+        flex: 1;
+        overflow-wrap: anywhere;
+    }
+
+    .bubble {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+        border: 2px solid #a78bfa;
+        border-radius: 50%;
+        background: transparent;
+    }
+
+    .bubble.completed {
+        background: #8b5cf6;
+    }
+
+    .bubble:hover {
+        border-color: #c4b5fd;
+    }
+
+    .to-do > div > button:last-child {
+        background: #ef4444;
+        color: white;
+        padding: 7px 11px;
+        border-radius: 6px;
+    }
+
+    .to-do > div > button:last-child:hover {
+        background: #dc2626;
+    }
+
+    .clear {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 20px;
+    }
+
+    .clear button {
+        background: #35374a;
+        color: #e4e4e7;
+        padding: 10px 18px;
+        border-radius: 8px;
+    }
+
+    .clear button:hover {
+        background: #ef4444;
+        color: white;
+    }

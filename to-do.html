@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="to-do.css">
+</head>
+<body>
+    <div class="screen">
+        <div class="heading"><h1>TO-DO List</h1></div>
+        <div class="l1">Capture and organize your daily task</div>
+        <div class="task">
+            <form>
+                <label for="list">Add a new task</label>
+                <input type="text", class="input", id="list">
+                <button id="add">+</button>
+            </form>
+        </div>
+
+        <div class="to-do"></div>
+        <div class="clear"></div>
+
+    </div>
+</body>
+<script>
+    let list = document.querySelector('.to-do')
+    let task = document.querySelector('#add')
+    let input = document.querySelector('#list')
+    let value=''
+    let clear = document.querySelector('.clear')
+
+    task.addEventListener('click',function(e){
+        e.preventDefault()
+        if (input.value.trim() != ''){
+            value = input.value.trim()
+            let bubble = document.createElement('button')
+            bubble.classList.add('bubble')
+
+            let element = document.createElement('div')
+            element.appendChild(bubble)
+
+            let span = document.createElement('span')
+            span.innerText= value
+
+            element.appendChild(span)
+            
+            let button = document.createElement('button')
+            button.innerText = 'D'
+
+            button.addEventListener('click',function(f){
+                let del = f.target.parentNode
+                del.remove()
+            })
+
+            bubble.addEventListener('click', function(){
+                bubble.classList.toggle('completed')
+            })
+
+            element.appendChild(button)
+            list.appendChild(element)
+        }
+        input.value =''
+    })
+
+    let clear_all = document.createElement('button')
+    clear_all.innerText = 'Clear All'
+
+    clear_all.addEventListener('click',function(e){
+        list.innerText=''
+    })
+
+    clear.appendChild(clear_all)
+
+</script>
+</html>
