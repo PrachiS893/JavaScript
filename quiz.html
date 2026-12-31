@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Application</title>
+    <link rel="stylesheet" href="quiz.css">
+</head>
+<body>
+    <div class="screen">
+        <h1>Solar System Quiz</h1>
+        <div class="heading">Test your knowledge of your cosmic neighbour</div>
+
+        <div id="que"></div>
+        <div class="op">
+            <button id="b1"></button>
+            <button id="b2"></button>
+            <button id="b3"></button>
+            <button id="b4"></button></div>
+        
+        <button id="next">Next -></button>
+    </div>
+</body>
+<script>
+    let question = [
+        {
+            question:"1. What is 2+2 ?",
+            options:['i. 2', 'ii. 4', 'iii. 7', 'iv. 9'],
+            answer:'ii. 4'
+        },
+
+        {
+            question: "2. What is 3*9+4 ?",
+            options: ['i. 31', 'ii. 35', 'iii. 33', 'iv. 39'],
+            answer:'i. 31'
+        },
+
+        {
+            question: "3. What is 9*8 ?",
+            options: ['i. 63', 'ii. 64', 'iii. 72', 'iv. 78'],
+            answer:'iii. 72'
+        },
+
+        {
+            question: "4. What is 8/4+5 ?",
+            options:['i. 4','ii. 5','iii. 6','iv. 7'],
+            answer:'iv. 7'
+        }
+    ]
+
+    let count = 0
+    let point=0
+    let que = document.querySelector('#que')
+    que.innerHTML=question[count].question
+
+    let buttons = document.querySelectorAll('.op button')
+    
+    let b1 = document.querySelector('#b1')
+    b1.innerHTML=question[count].options[0]
+
+    let b2 = document.querySelector('#b2')
+    b2.innerHTML=question[count].options[1]
+
+    let b3 = document.querySelector('#b3')
+    b3.innerHTML=question[count].options[2]
+
+    let b4 = document.querySelector('#b4')
+    b4.innerHTML=question[count].options[3]
+
+    let answer
+    
+    let op = document.querySelector('.op')
+    op.addEventListener('click',function(e){
+        
+        if(e.target.tagName !== "BUTTON"){
+            return
+        }
+
+        buttons.forEach(function(btn){
+            btn.style.backgroundColor = ''
+        })
+
+        e.target.style.backgroundColor = 'lightblue'
+        answer=e.target.innerHTML
+    })
+
+
+    let next = document.querySelector('#next')
+    next.addEventListener('click',function(e){
+
+        if (answer == question[count].answer){
+            point++
+        }
+
+        buttons.forEach(function(btn){
+            btn.style.backgroundColor = ''
+        })
+
+        answer = undefined
+        count++;
+
+        if(count<question.length){
+        que = document.querySelector('#que')
+        que.innerHTML=question[count].question
+    
+        b1 = document.querySelector('#b1')
+        b1.innerHTML=question[count].options[0]
+
+        b2 = document.querySelector('#b2')
+        b2.innerHTML=question[count].options[1]
+
+        b3 = document.querySelector('#b3')
+        b3.innerHTML=question[count].options[2]
+
+        b4 = document.querySelector('#b4')
+        b4.innerHTML=question[count].options[3]
+        }   
+        else{
+            que.remove()
+            op.remove()
+            next.remove()
+            let marks=document.createElement('div')
+            marks.innerHTML=`Your Score : ${point}/${question.length}`
+            let restart = document.createElement('button')
+            restart.innerHTML = 'Restart Quiz'
+            restart.addEventListener('click',function(e){
+                location.reload()
+            })
+            let screen = document.querySelector('.screen')
+            screen.appendChild(marks)
+            screen.appendChild(restart)
+        }
+    })
+
+    
+</script>
+</html>
